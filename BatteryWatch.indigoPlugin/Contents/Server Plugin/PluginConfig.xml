@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<PluginConfig>
+    <Field id="infoLabel" type="label">
+        <Label>BatteryWatch settings live on each Battery Monitor device (Devices > New > Type: BatteryWatch). The only plugin-wide setting is debug logging.</Label>
+    </Field>
+    <Field id="debugLogging" type="checkbox" defaultValue="false">
+        <Label>Debug logging:</Label>
+        <Description>Write extra detail to the Indigo log</Description>
+    </Field>
+</PluginConfig>

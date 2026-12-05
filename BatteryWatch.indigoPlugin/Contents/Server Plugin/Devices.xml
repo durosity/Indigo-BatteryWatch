@@ -1,0 +1,108 @@
+<?xml version="1.0"?>
+<Devices>
+    <Device type="sensor" id="batteryMonitor">
+        <Name>Battery Monitor</Name>
+        <ConfigUI>
+            <Field id="SupportsOnState" type="checkbox" defaultValue="true" hidden="true"/>
+            <Field id="SupportsSensorValue" type="checkbox" defaultValue="false" hidden="true"/>
+            <Field id="SupportsStatusRequest" type="checkbox" defaultValue="false" hidden="true"/>
+
+            <Field id="watchedLabel" type="label" fontSize="small" fontColor="darkgray">
+                <Label>Pick the devices to watch. Only devices that report a battery level are listed. A device can only be in one Battery Monitor, so make a second monitor if some devices need different settings.</Label>
+            </Field>
+            <Field id="watchedDevices" type="list" rows="12">
+                <Label>Devices to watch:</Label>
+                <List class="self" method="battery_device_list"/>
+            </Field>
+
+            <Field id="sep1" type="separator"/>
+
+            <Field id="lowThreshold" type="textfield" defaultValue="20">
+                <Label>Remind me at or below (%):</Label>
+            </Field>
+            <Field id="replacedThreshold" type="textfield" defaultValue="80">
+                <Label>Battery counts as replaced at or above (%):</Label>
+            </Field>
+            <Field id="confirmHours" type="textfield" defaultValue="24">
+                <Label>Replaced level must hold for (hours):</Label>
+            </Field>
+            <Field id="confirmHelp" type="label" fontSize="small" fontColor="darkgray">
+                <Label>Some devices flip between a low and a normal reading. The battery only counts as replaced once it has read at or above the replaced level for this long without dropping back. 0 means immediately.</Label>
+            </Field>
+            <Field id="autoComplete" type="checkbox" defaultValue="true">
+                <Label>Auto-complete reminders:</Label>
+                <Description>Mark the reminder complete when the battery level shows it has been replaced</Description>
+            </Field>
+
+            <Field id="sep2" type="separator"/>
+
+            <Field id="silentEnabled" type="checkbox" defaultValue="true">
+                <Label>Not responding:</Label>
+                <Description>Also remind me if a device stops responding</Description>
+            </Field>
+            <Field id="silentHours" type="textfield" defaultValue="168" visibleBindingId="silentEnabled" visibleBindingValue="true">
+                <Label>No response for (hours):</Label>
+            </Field>
+            <Field id="silentHelp" type="label" fontSize="small" fontColor="darkgray" visibleBindingId="silentEnabled" visibleBindingValue="true">
+                <Label>168 hours is 7 days. A device counts as responding if its state changed, or it communicated successfully, within this time. Devices that only report when something happens (a rarely used door, say) can look silent when they are fine, so give those their own Battery Monitor with this switched off.</Label>
+            </Field>
+
+            <Field id="sep3" type="separator"/>
+
+            <Field id="reminderList" type="menu">
+                <Label>Reminders list:</Label>
+                <List class="self" method="reminder_list_menu"/>
+            </Field>
+            <Field id="hasDueDate" type="checkbox" defaultValue="true">
+                <Label>Due date:</Label>
+                <Description>Give the reminder a due date</Description>
+            </Field>
+            <Field id="dueDays" type="textfield" defaultValue="0" visibleBindingId="hasDueDate" visibleBindingValue="true">
+                <Label>Due in (days):</Label>
+            </Field>
+            <Field id="dueTime" type="textfield" defaultValue="" visibleBindingId="hasDueDate" visibleBindingValue="true">
+                <Label>Due time (HH:MM):</Label>
+            </Field>
+            <Field id="dueHelp" type="label" fontSize="small" fontColor="darkgray" visibleBindingId="hasDueDate" visibleBindingValue="true">
+                <Label>0 days means today. Leave the time blank for a date-only reminder.</Label>
+            </Field>
+            <Field id="priority" type="menu" defaultValue="0">
+                <Label>Priority:</Label>
+                <List>
+                    <Option value="0">None</Option>
+                    <Option value="1">High (!!)</Option>
+                    <Option value="5">Medium (!)</Option>
+                    <Option value="9">Low</Option>
+                </List>
+            </Field>
+        </ConfigUI>
+        <States>
+            <State id="status">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Status</TriggerLabel>
+                <ControlPageLabel>Status</ControlPageLabel>
+            </State>
+            <State id="watchedCount">
+                <ValueType>Integer</ValueType>
+                <TriggerLabel>Devices Watched</TriggerLabel>
+                <ControlPageLabel>Devices Watched</ControlPageLabel>
+            </State>
+            <State id="lowCount">
+                <ValueType>Integer</ValueType>
+                <TriggerLabel>Low Battery Count</TriggerLabel>
+                <ControlPageLabel>Low Battery Count</ControlPageLabel>
+            </State>
+            <State id="silentCount">
+                <ValueType>Integer</ValueType>
+                <TriggerLabel>Not Responding Count</TriggerLabel>
+                <ControlPageLabel>Not Responding Count</ControlPageLabel>
+            </State>
+            <State id="attentionList">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Devices Needing Attention</TriggerLabel>
+                <ControlPageLabel>Devices Needing Attention</ControlPageLabel>
+            </State>
+        </States>
+        <UiDisplayStateId>status</UiDisplayStateId>
+    </Device>
+</Devices>
